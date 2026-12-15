@@ -33,7 +33,8 @@ class ifttt extends eqLogic {
 		if ($cmd->getType() == 'info' && $cmd->getSubType() == 'string' && $cmd->getConfiguration('interact::allow')) {
 			$parameters = array();
 			$parameters['plugin'] = 'ifttt';
-			$reply = interactQuery::tryToReply(trim(utf8_encode(init('value'))), $parameters);
+			// Le texte reçu est déjà en UTF-8 : utf8_encode le réencodait et cassait les accents
+			$reply = interactQuery::tryToReply(trim(init('value')), $parameters);
 		}
 	}
 
